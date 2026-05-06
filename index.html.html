@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Módulo 3 — Ética Profesional</title>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f5f2ee;
+    --surface: #ffffff;
+    --accent: #2d5a3d;
+    --accent-light: #e8f0eb;
+    --text: #1a1a1a;
+    --text-muted: #666;
+    --border: #ddd8d0;
+    --tab-inactive: #f0ede8;
+    --shadow: 0 2px 12px rgba(0,0,0,0.07);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    line-height: 1.7;
+  }
+
+  header {
+    background: var(--accent);
+    color: white;
+    padding: 2.5rem 2rem 2rem;
+    text-align: center;
+  }
+
+  header p.label {
+    font-size: 0.78rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    opacity: 0.75;
+    margin-bottom: 0.5rem;
+  }
+
+  header h1 {
+    font-family: 'Lora', serif;
+    font-size: clamp(1.5rem, 4vw, 2.2rem);
+    font-weight: 600;
+    margin-bottom: 0.3rem;
+  }
+
+  header p.sub {
+    font-size: 0.9rem;
+    opacity: 0.8;
+  }
+
+  .tabs-wrapper {
+    max-width: 960px;
+    margin: 2rem auto 0;
+    padding: 0 1rem;
+  }
+
+  .tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .tab-btn {
+    background: var(--tab-inactive);
+    border: 1px solid var(--border);
+    border-bottom: none;
+    border-radius: 8px 8px 0 0;
+    padding: 0.55rem 1rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+
+  .tab-btn:hover { background: #e2ddd6; color: var(--text); }
+
+  .tab-btn.active {
+    background: var(--surface);
+    color: var(--accent);
+    font-weight: 600;
+    border-color: var(--border);
+    position: relative;
+    z-index: 2;
+  }
+
+  .tab-btn.active::after {
+    content: '';
+    position: absolute;
+    bottom: -1px;
+    left: 0; right: 0;
+    height: 2px;
+    background: var(--surface);
+  }
+
+  .content-area {
+    max-width: 960px;
+    margin: 0 auto 3rem;
+    padding: 0 1rem;
+  }
+
+  .tab-content {
+    display: none;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 0 8px 8px 8px;
+    padding: 2.5rem;
+    box-shadow: var(--shadow);
+    animation: fadeIn 0.25s ease;
+  }
+
+  .tab-content.active { display: block; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .subtema-label {
+    display: inline-block;
+    background: var(--accent-light);
+    color: var(--accent);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.25rem 0.7rem;
+    border-radius: 20px;
+    margin-bottom: 0.8rem;
+  }
+
+  h2 {
+    font-family: 'Lora', serif;
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 1.4rem;
+    line-height: 1.35;
+  }
+
+  .divider {
+    width: 40px;
+    height: 3px;
+    background: var(--accent);
+    border-radius: 2px;
+    margin-bottom: 1.5rem;
+  }
+
+  p {
+    font-size: 0.95rem;
+    color: #333;
+    margin-bottom: 1.1rem;
+  }
+
+  .img-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.8rem;
+    margin-bottom: 1.8rem;
+  }
+
+  .img-grid img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    display: block;
+    transition: transform 0.2s, box-shadow 0.2s;
+    background: #eee;
+  }
+
+  .img-grid img:hover {
+    transform: scale(1.02);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.12);
+  }
+
+  .sources {
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .sources h3 {
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 0.8rem;
+  }
+
+  .sources p {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    margin-bottom: 0.5rem;
+    padding-left: 1.2rem;
+    text-indent: -1.2rem;
+    line-height: 1.6;
+  }
+
+  .sources a {
+    color: var(--accent);
+    text-decoration: none;
+    word-break: break-all;
+  }
+
+  .sources a:hover { text-decoration: underline; }
+
+  .conclusion-block {
+    background: var(--accent-light);
+    border-left: 4px solid var(--accent);
+    border-radius: 0 8px 8px 0;
+    padding: 1.2rem 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .conclusion-block p {
+    margin-bottom: 0;
+    font-style: italic;
+    color: #2a2a2a;
+  }
+
+  .reflection-section {
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .reflection-section h3 {
+    font-family: 'Lora', serif;
+    font-size: 1.1rem;
+    margin-bottom: 1rem;
+    color: var(--accent);
+  }
+
+  footer {
+    text-align: center;
+    padding: 1.5rem;
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    border-top: 1px solid var(--border);
+  }
+
+  @media (max-width: 600px) {
+    .img-grid { grid-template-columns: 1fr 1fr; }
+    .tab-content { padding: 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <p class="label">Módulo 3</p>
+  <h1>Ética Profesional</h1>
+  <p class="sub">Subtemas, reflexiones y aprendizajes del módulo</p>
+  <p class="sub" style="margin-top:0.6rem; opacity:0.65; font-size:0.82rem; letter-spacing:0.05em;">Alejandro Flores Zenteno</p>
+</header>
+
+<div class="tabs-wrapper">
+  <div class="tabs">
+    <button class="tab-btn active" onclick="showTab('t1', this)">11.1 DUDH</button>
+    <button class="tab-btn" onclick="showTab('t2', this)">11.2 Carta de la Tierra</button>
+    <button class="tab-btn" onclick="showTab('t3', this)">12.2 Capital Social</button>
+    <button class="tab-btn" onclick="showTab('t4', this)">13.2 Convivencia y Exclusión</button>
+    <button class="tab-btn" onclick="showTab('t5', this)">14.1 Empatía y Escucha</button>
+    <button class="tab-btn" onclick="showTab('t6', this)">Conclusión y Aprendizajes</button>
+  </div>
+</div>
+
+<div class="content-area">
+
+  <!-- TAB 1: DUDH -->
+  <div class="tab-content active" id="t1">
+    <span class="subtema-label">Subtema 11.1</span>
+    <h2>Declaración Universal de los Derechos Humanos</h2>
+    <div class="divider"></div>
+
+    <div class="img-grid">
+      <img src="https://static.dw.com/image/67647948_1006.webp" alt="Derechos Humanos" onerror="this.style.display='none'">
+      <img src="https://www.es.amnesty.org/fileadmin/user_upload/DUDH_fotogaleria_3.jpg" alt="Amnistía Internacional DUDH" onerror="this.style.display='none'">
+      <img src="https://codhem-principal.s3.amazonaws.com/wp-content/uploads/2024/08/LOGO_ONU-600x400-1.jpg" alt="Logo ONU" onerror="this.style.display='none'">
+    </div>
+
+    <p>La Declaración Universal de Derechos Humanos (DUDH) fue adoptada por las Naciones Unidas el 10 de diciembre de 1948 como respuesta a los actos de barbarie cometidos durante la Segunda Guerra Mundial, reconociendo que los derechos humanos son la base de la libertad, la justicia y la paz.</p>
+    <p>Elaborada por representantes de todas las regiones del mundo con diferentes antecedentes jurídicos y culturales, la Declaración fue proclamada por la Asamblea General en París mediante la Resolución 217 A (III) y ha sido traducida a más de 500 idiomas.</p>
+    <p>La DUDH está compuesta por 30 artículos que abarcan, entre otros, el derecho a la vida, la prohibición de la tortura y la esclavitud, la igualdad ante la ley, la libertad de pensamiento, conciencia, religión y expresión, así como el derecho al trabajo, a la educación, a la seguridad social y a un nivel de vida adecuado.</p>
+    <p>Bajo la presidencia de Eleanor Roosevelt, la Comisión de Derechos Humanos de la ONU redactó el documento que ella misma llegó a denominar la Carta Magna internacional para toda la humanidad. Los países miembros se comprometieron a trabajar juntos para promover los 30 artículos que, por primera vez en la historia, habían sido reunidos y sistematizados en un solo documento.</p>
+    <p>Redactada como un ideal común para todos los pueblos y naciones, la Declaración estableció por primera vez en la historia de la humanidad derechos básicos civiles, políticos, económicos, sociales y culturales que todos los seres humanos, sin excepción alguna, deben poder disfrutar. La no discriminación y la igualdad se han reafirmado progresivamente como los principios fundamentales de la legislación internacional sobre derechos humanos.</p>
+
+    <div class="sources">
+      <h3>Fuentes</h3>
+      <p>Amnistía Internacional. (2025). <em>Declaración Universal de Derechos Humanos.</em> <a href="https://www.amnesty.org/es/what-we-do/universal-declaration-of-human-rights/" target="_blank">https://www.amnesty.org/es/what-we-do/universal-declaration-of-human-rights/</a></p>
+      <p>Naciones Unidas. (s.f.). <em>La Declaración Universal de los Derechos Humanos.</em> <a href="https://www.un.org/es/about-us/universal-declaration-of-human-rights" target="_blank">https://www.un.org/es/about-us/universal-declaration-of-human-rights</a></p>
+      <p>Oficina del Alto Comisionado de las Naciones Unidas para los Derechos Humanos. (s.f.). <em>Historia breve de Derechos Humanos de las Naciones Unidas.</em> <a href="https://www.ohchr.org/es/about-us/brief-history-un-human-rights" target="_blank">https://www.ohchr.org/es/about-us/brief-history-un-human-rights</a></p>
+    </div>
+  </div>
+
+  <!-- TAB 2: Carta de la Tierra -->
+  <div class="tab-content" id="t2">
+    <span class="subtema-label">Subtema 11.2</span>
+    <h2>Carta de la Tierra</h2>
+    <div class="divider"></div>
+
+    <div class="img-grid">
+      <img src="https://apologeticacatolica.org/wp-content/uploads/2021/01/la-Carta-de-la-Tierra-2.jpg" alt="Carta de la Tierra" onerror="this.style.display='none'">
+      <img src="https://i.ytimg.com/vi/tmjMImNeUrI/sddefault.jpg" alt="Carta de la Tierra principios" onerror="this.style.display='none'">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQq9Pokiaqpw9DL090R4N8CXgQq74dy7liNdQ&s" alt="Carta de la Tierra valores" onerror="this.style.display='none'">
+    </div>
+
+    <p>La Carta de la Tierra, aprobada en junio del año 2000, es una declaración de principios fundamentales que tiene el propósito de formar una sociedad justa, sostenible y pacífica a escala mundial. Busca inspirar en los pueblos un sentido de interdependencia y responsabilidad compartida para el bien de la humanidad y las demás especies que habitan la Tierra.</p>
+    <p>La Carta de la Tierra es el producto de un diálogo intercultural de la sociedad civil mundial que duró siete años, enfocado en buscar objetivos comunes y valores compartidos como humanidad que ayuden a la transición hacia la sostenibilidad. Reconoce que la protección ecológica, la erradicación de la pobreza, el desarrollo económico equitativo, el respeto a los derechos humanos, la democracia y la paz son interdependientes.</p>
+    <p>La Carta se rige por 16 principios organizados en cuatro ejes principales. Entre ellos se encuentran proteger y restaurar la integridad de los sistemas ecológicos de la Tierra, adoptar patrones de producción y consumo que salvaguarden las capacidades regenerativas del planeta, asegurar que las actividades económicas promuevan el desarrollo humano de forma equitativa y promover una cultura de tolerancia, no violencia y paz.</p>
+    <p>La Carta de la Tierra afirma que la protección medioambiental, los derechos humanos, el desarrollo igualitario y la paz son interdependientes e indivisibles. Desde su lanzamiento en el año 2000 ha sido traducida a más de 30 lenguas y ha ganado difusión y reconocimiento en todos los países.</p>
+
+    <div class="sources">
+      <h3>Fuentes</h3>
+      <p>Carta de la Tierra Internacional. (s.f.). <em>La Carta de la Tierra.</em> <a href="https://cartadelatierra.org/lea-la-carta-de-la-tierra/preambulo/" target="_blank">https://cartadelatierra.org/lea-la-carta-de-la-tierra/preambulo/</a></p>
+      <p>Ministerio para la Transición Ecológica y el Reto Demográfico de España. (s.f.). <em>Iniciativa de la Carta de la Tierra.</em> <a href="https://www.miteco.gob.es/es/ceneam/recursos/pag-web/materiales-educativos/carta_tierra.html" target="_blank">https://www.miteco.gob.es</a></p>
+      <p>Wikipedia. (2025). <em>Carta de la Tierra.</em> <a href="https://es.wikipedia.org/wiki/Carta_de_la_Tierra" target="_blank">https://es.wikipedia.org/wiki/Carta_de_la_Tierra</a></p>
+    </div>
+  </div>
+
+  <!-- TAB 3: Capital Social -->
+  <div class="tab-content" id="t3">
+    <span class="subtema-label">Subtema 12.2</span>
+    <h2>Capital Social y Ciudadanía</h2>
+    <div class="divider"></div>
+
+    <div class="img-grid">
+      <img src="https://solodinero.com/wp-content/uploads/sites/8/2025/11/Capital-Social.jpg?w=2600" alt="Capital Social" onerror="this.style.display='none'">
+      <img src="https://cambiocultural.org/wp-content/uploads/2023/05/participacion-ciudadana-750-380-2.gif" alt="Participación ciudadana" onerror="this.style.display='none'">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSzYSmjSTa34I8O5oWH2d6OMSh6B11nDbrDeQ&s" alt="Capital social concepto" onerror="this.style.display='none'">
+    </div>
+
+    <p>El término capital social fue popularizado a través de las obras de Coleman (1994) y, sobre todo, de Putnam (1993). Si bien el concepto había sido utilizado por distintos autores desde la segunda mitad del siglo XX, fue con la publicación de <em>Making Democracy Work</em> de Putnam cuando se convirtió en un punto de referencia central en las ciencias sociales.</p>
+    <p>Putnam define el capital social como los stocks de confianza, asociaciones y normas de reciprocidad presentes en una comunidad. El capital social es importante porque determina en gran medida la capacidad de cooperación entre los miembros de la comunidad, capacidad que es esencial para solucionar los denominados dilemas de acción colectiva.</p>
+    <p>A diferencia de Coleman y Bourdieu, Putnam es politólogo y centró sus trabajos en el norte de Italia con un enfoque diferente del capital social, pasando de ser un atributo de los individuos a un atributo de la comunidad. La visión de Putnam ha sido recuperada como una forma de promover los vínculos en las comunidades y la ciudadanía, y de fomentar el desarrollo económico, por lo que ha sido aplicada en diferentes trabajos en América Latina.</p>
+    <p>El trabajo de Putnam (1993), que relaciona hábitos cívicos, niveles de participación política y desempeño gubernamental, ha reunido evidencias que señalan que menores niveles de participación ciudadana se asocian con un menor desempeño de las instituciones democráticas.</p>
+
+    <div class="sources">
+      <h3>Fuentes</h3>
+      <p>Scielo Venezuela. (2006). <em>Capital social: premisas, problemas y perspectivas teóricas.</em> <a href="https://ve.scielo.org/scielo.php?script=sci_arttext&pid=S0798-43242006000200005" target="_blank">https://ve.scielo.org</a></p>
+      <p>Universidad Autónoma del Estado de Hidalgo. (s.f.). <em>El debate del capital social.</em> <a href="https://www.uaeh.edu.mx/scige/boletin/icshu/n10/e2.html" target="_blank">https://www.uaeh.edu.mx</a></p>
+      <p>Centro Estatal de Estudios Políticos y Electorales de San Luis Potosí. (s.f.). <em>La relación entre la práctica de la ciudadanía, el capital social y desempeño gubernamental.</em> <a href="http://www.ceepacslp.org.mx/ceepac/nota/id/1120/informacion/faq.php" target="_blank">http://www.ceepacslp.org.mx</a></p>
+    </div>
+  </div>
+
+  <!-- TAB 4: Convivencia y Exclusión -->
+  <div class="tab-content" id="t4">
+    <span class="subtema-label">Subtema 13.2</span>
+    <h2>Convivencia y Exclusión</h2>
+    <div class="divider"></div>
+
+    <div class="img-grid">
+      <img src="https://parquesalegres.org/wp-content/uploads/2021/03/Importancia-convivencia-social-1.jpg" alt="Convivencia social" onerror="this.style.display='none'">
+      <img src="https://www.seguridad-laboral.es/wp-content/uploads/sites/6/2025/03/unidad-convivencia.jpg" alt="Unidad y convivencia" onerror="this.style.display='none'">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSzYSmjSTa34I8O5oWH2d6OMSh6B11nDbrDeQ&s" alt="Exclusión social" onerror="this.style.display='none'">
+    </div>
+
+    <p>La convivencia social es un fenómeno que se da cuando varias personas de características diferentes son capaces de coexistir de manera armoniosa en un mismo espacio durante un periodo determinado de tiempo. La mayoría de los teóricos coinciden en que la convivencia social únicamente puede darse en aquellas situaciones en que no aparece la violencia verbal ni física y donde incluso personas muy diferentes entre sí pueden coexistir sin que esto suponga un problema para ninguna de ellas.</p>
+    <p>La tolerancia, la empatía y la cortesía son imprescindibles para una buena convivencia. El ser humano es un ser social: ninguna persona vive absolutamente aislada del resto, ya que la interacción con otros individuos es imprescindible para el bienestar y la salud. Sin embargo, la convivencia no siempre resulta fácil, dado que pueden interferir negativamente ciertas diferencias sociales, culturales o económicas.</p>
+    <p>La exclusión social se define como el proceso por el cual las personas o grupos son discriminados, marginados o relegados a los márgenes de la sociedad, impidiéndoles participar o integrarse en ella y acceder a las mismas oportunidades y recursos disponibles para el resto de la población.</p>
+    <p>La exclusión social no solo se relaciona con la pobreza económica, sino que también abarca factores sociales, culturales y políticos que pueden mantener a las personas al margen de la participación plena en la comunidad. Sus causas incluyen la desigualdad económica, la discriminación y el prejuicio, la falta de acceso a la educación, a la salud y a la vivienda digna.</p>
+
+    <div class="sources">
+      <h3>Fuentes</h3>
+      <p>Lifeder. (2020). <em>Convivencia social: normas, formas, importancia, ejemplos.</em> <a href="https://www.lifeder.com/convivencia-social/" target="_blank">https://www.lifeder.com/convivencia-social/</a></p>
+      <p>Definicion.de. (2024). <em>Convivencia: qué es, definición, tipos y beneficios.</em> <a href="https://definicion.de/convivencia/" target="_blank">https://definicion.de/convivencia/</a></p>
+      <p>UNIR Revista. (2025). <em>Exclusión social: tipos, consecuencias y ejemplos.</em> <a href="https://www.unir.net/revista/ciencias-sociales/exclusion-social/" target="_blank">https://www.unir.net/revista/ciencias-sociales/exclusion-social/</a></p>
+    </div>
+  </div>
+
+  <!-- TAB 5: Empatía y Escucha -->
+  <div class="tab-content" id="t5">
+    <span class="subtema-label">Subtema 14.1</span>
+    <h2>Empatía y Escucha</h2>
+    <div class="divider"></div>
+
+    <div class="img-grid">
+      <img src="https://www.som360.org/sites/default/files/styles/landscape_558x370/public/2024-07/Escucha%20emp%C3%A1tica.jpg?h=d1cb525d&itok=68DHQZVJ" alt="Escucha empática" onerror="this.style.display='none'">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRCz628i2KUDkmcvSLajgK47RP-teDtCcatnQ&s" alt="Empatía" onerror="this.style.display='none'">
+      <img src="https://definicion.de/wp-content/uploads/2024/08/escucha-empatica.png" alt="Escucha activa" onerror="this.style.display='none'">
+    </div>
+
+    <p>La escucha empática es una habilidad comunicativa que implica ponerse en el lugar del otro, comprender sus sentimientos, pensamientos y emociones, y responder de manera compasiva y comprensiva. Se basa en la premisa de que cada persona tiene su propia perspectiva y vivencias, y que es fundamental validar y respetar esas diferencias.</p>
+    <p>La escucha activa es la práctica de escuchar para comprender lo que alguien está diciendo. Cuando se practica la escucha activa, la persona se concentra exclusivamente en lo que dice la otra, en lugar de planificar qué va a responder. Para confirmar la comprensión, se parafrasea lo escuchado y, dependiendo de la conversación, se pueden hacer preguntas específicas y abiertas para profundizar en el tema.</p>
+    <p>La escucha activa es fundamental en la comunicación interpersonal y profesional porque permite una comprensión más profunda de los mensajes recibidos, lo que facilita la toma de decisiones informadas y la resolución de problemas efectiva. Además, fomenta la empatía y el establecimiento de relaciones sólidas, ya que demuestra interés genuino en lo que el interlocutor tiene que decir. La escucha activa también reduce los malentendidos y conflictos, al tiempo que promueve la colaboración y el trabajo en equipo.</p>
+    <p>La escucha empática resulta más completa que la simple escucha activa y permite desenvolverse mejor en situaciones de negociación, persuasión, resolución de conflictos e incluso en la crianza de los hijos. Implica establecer una conexión no solo intelectual, sino también emocional con el interlocutor.</p>
+
+    <div class="sources">
+      <h3>Fuentes</h3>
+      <p>Mentes Abiertas Psicología. (2023). <em>Escucha empática vs. escucha activa.</em> <a href="https://www.mentesabiertaspsicologia.com/blog-psicologia/escucha-empatica-vs-escucha-activa" target="_blank">https://www.mentesabiertaspsicologia.com</a></p>
+      <p>UNIR México. (2026). <em>Escucha activa: qué es, características, tipos y ventajas.</em> <a href="https://mexico.unir.net/noticias/educacion/escucha-activa/" target="_blank">https://mexico.unir.net/noticias/educacion/escucha-activa/</a></p>
+      <p>Psicología y Mente. (2025). <em>¿Escucha empática o escucha activa?</em> <a href="https://psicologiaymente.com/coach/escucha-empatica-o-escucha-activa" target="_blank">https://psicologiaymente.com/coach/escucha-empatica-o-escucha-activa</a></p>
+    </div>
+  </div>
+
+  <!-- TAB 6: Conclusión -->
+  <div class="tab-content" id="t6">
+    <span class="subtema-label">Conclusión y Aprendizajes</span>
+    <h2>Cierre del Módulo 3</h2>
+    <div class="divider"></div>
+
+    <div class="conclusion-block">
+      <p>Después de revisar estos cinco subtemas, creo que lo más importante que me llevo es que todos están conectados de una forma que al principio no era tan obvia. No son temas sueltos que se estudian por separado, sino que forman como una cadena donde cada eslabón necesita del anterior para tener sentido.</p>
+    </div>
+
+    <p>Aprender sobre la Declaración Universal de los Derechos Humanos me hizo entender que hay cosas que le pertenecen a toda persona por el simple hecho de existir, y eso es algo que suena sencillo pero que en realidad tiene mucho peso cuando lo piensas bien. La Carta de la Tierra me amplió esa idea hacia algo que no siempre tomamos en cuenta, que es nuestra responsabilidad con el planeta y con las generaciones que vienen después de nosotros.</p>
+
+    <p>El capital social me pareció uno de los temas más útiles porque me ayudó a entender que la confianza y la participación en comunidad no son cosas menores, sino que tienen un impacto real en cómo vive una sociedad. Y el tema de convivencia y exclusión fue bastante directo porque habla de cosas que uno ya conoce pero que no siempre sabe explicar o identificar con claridad.</p>
+
+    <p>Finalmente la empatía y la escucha fueron como el cierre perfecto, porque de nada sirve saber todo lo anterior si no puedes aplicarlo en tu trato diario con las personas.</p>
+
+    <p>En general siento que este módulo me dejó una visión más completa de lo que significa vivir en sociedad, con derechos, con responsabilidades, y con la necesidad de escuchar y entender al otro. No es que todo haya quedado perfectamente claro, pero sí hay una comprensión más real de estos temas que antes no tenía.</p>
+
+    <div class="reflection-section">
+      <h3>Reflexión: impacto en mi actuar ético y ciudadano</h3>
+      <p>Honestamente cuando escuché que tendría una materia de Ética Profesional no le di mucha importancia al principio. Pensé que sería de esas materias teóricas donde memorizas conceptos y ya. Pero conforme fui avanzando en los temas me di cuenta de que no era así para nada.</p>
+      <p>Lo que más me impactó fue entender que la ética no es una lista de reglas que tienes que seguir porque alguien te las impone, sino algo que tiene que ver con la forma en que decides vivir y relacionarte con los demás. En el ámbito laboral creo que esta asignatura me va a ayudar a tomar mejores decisiones, sobre todo en esos momentos donde la situación no es blanca ni negra.</p>
+      <p>En lo personal, temas como la exclusión social y la convivencia me hicieron reflexionar sobre actitudes que uno tiene sin darse cuenta, cosas que normalizas porque siempre las has visto así. Esta materia me invitó a cuestionarlas, y eso no es poca cosa.</p>
+      <p>No puedo decir que salgo siendo una persona completamente diferente, sería exagerado. Pero sí salgo con más conciencia de lo que hago, por qué lo hago y cómo afecta a los que están a mi alrededor. Y creo que eso, aunque parezca pequeño, es un cambio real.</p>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  Módulo 3 — Ética Profesional
+</footer>
+
+<script>
+  function showTab(id, btn) {
+    document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    btn.classList.add('active');
+  }
+</script>
+
+</body>
+</html>
